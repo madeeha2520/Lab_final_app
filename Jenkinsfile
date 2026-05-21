@@ -12,7 +12,7 @@ pipeline {
             steps {
                 git branch: 'main',
                     credentialsId: 'github-credentials',
-                    url: 'https://github.com/your-username/Lab_final_app.git'
+                    url: 'https://github.com/madeeha2520/Lab_final_app.git'
             }
         }
 
