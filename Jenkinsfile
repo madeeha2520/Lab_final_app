@@ -3,7 +3,6 @@ pipeline {
 
     environment {
         IMAGE_NAME = "flask-user-app"
-        DOCKER_USER = credentials('dockerhub-credentials')
         KUBECONFIG = "/var/lib/jenkins/.kube/config"
     }
 
@@ -18,13 +17,13 @@ pipeline {
 
         stage('Docker Build & Push') {
             steps {
-                script {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                     sh """
-                        echo "${DOCKER_USER_PSW}" | docker login -u "${DOCKER_USER_USR}" --password-stdin
-                        docker build -t ${DOCKER_USER_USR}/${IMAGE_NAME}:${BUILD_NUMBER} .
-                        docker push ${DOCKER_USER_USR}/${IMAGE_NAME}:${BUILD_NUMBER}
-                        docker tag ${DOCKER_USER_USR}/${IMAGE_NAME}:${BUILD_NUMBER} ${DOCKER_USER_USR}/${IMAGE_NAME}:latest
-                        docker push ${DOCKER_USER_USR}/${IMAGE_NAME}:latest
+                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker build -t $DOCKER_USER/$IMAGE_NAME:${BUILD_NUMBER} .
+                        docker push $DOCKER_USER/$IMAGE_NAME:${BUILD_NUMBER}
+                        docker tag $DOCKER_USER/$IMAGE_NAME:${BUILD_NUMBER} $DOCKER_USER/$IMAGE_NAME:latest
+                        docker push $DOCKER_USER/$IMAGE_NAME:latest
                     """
                 }
             }
