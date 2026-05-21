@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: flask-app
-        image: YOUR_DOCKER_USER/flask-user-app:latest   # Replace later
+        image: madeeha2520/flask-user-app:latest 
         imagePullPolicy: Always
         ports:
         - containerPort: 5000
